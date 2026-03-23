@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>eve</title>
-    <link rel="manifest" href="/manifest.json">
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <title>黑曜·课程中枢 | 任务追踪·仪表·抽签</title>
     <style>
         * {
             margin: 0;
@@ -15,7 +13,7 @@
 
         body {
             background: #000;
-            font-family: 'Inter', 'Segoe UI', 'Monaco', monospace;
+            font-family: 'Inter', -apple-system, 'Segoe UI', monospace;
             height: 100vh;
             overflow: hidden;
             color: #e0e0e0;
@@ -24,8 +22,8 @@
         .bg-tech {
             position: fixed;
             inset: 0;
-            background-image: linear-gradient(rgba(20,20,20,0.7) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(20,20,20,0.7) 1px, transparent 1px);
+            background-image: linear-gradient(rgba(30,30,30,0.6) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(30,30,30,0.6) 1px, transparent 1px);
             background-size: 40px 40px;
             z-index: -2;
         }
@@ -33,7 +31,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 40% 30%, rgba(100,100,100,0.12) 0%, #000 90%);
+            background: radial-gradient(circle at 40% 30%, rgba(80,80,80,0.1) 0%, #000 90%);
             pointer-events: none;
         }
 
@@ -56,9 +54,9 @@
             background: transparent;
             border: 2px solid #fff;
             color: #fff;
-            font-size: 3rem;
-            padding: 1.2rem 3rem;
-            letter-spacing: 8px;
+            font-size: 2.8rem;
+            padding: 1rem 2.8rem;
+            letter-spacing: 6px;
             cursor: pointer;
             transition: 0.3s;
             font-family: monospace;
@@ -85,15 +83,15 @@
 
         .header {
             padding: 12px 28px;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.15);
             display: flex;
             justify-content: space-between;
             align-items: center;
             backdrop-filter: blur(8px);
-            background: rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.5);
         }
         .logo {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             letter-spacing: 2px;
             background: linear-gradient(135deg, #fff, #aaa);
             -webkit-background-clip: text;
@@ -117,6 +115,7 @@
             color: #ccc;
             cursor: pointer;
             font-family: monospace;
+            font-size: 0.85rem;
         }
         .icon-tool:hover {
             color: white;
@@ -132,10 +131,10 @@
 
         .courses-panel {
             width: 280px;
-            background: rgba(10,10,10,0.65);
+            background: rgba(10,10,10,0.6);
             backdrop-filter: blur(12px);
             border-radius: 28px;
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.1);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -147,19 +146,10 @@
             justify-content: space-between;
             align-items: center;
         }
-        .add-btn {
-            background: none;
-            border: 1px solid #fff;
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.2rem;
-            transition: 0.2s;
-        }
-        .add-btn:hover {
-            background: #fff;
-            color: #000;
+        .panel-header h3 {
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
         }
         .course-list {
             flex: 1;
@@ -167,10 +157,10 @@
             padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
         .course-item {
-            background: #0f0f0f;
+            background: #0a0a0a;
             border: 1px solid #2a2a2a;
             border-radius: 18px;
             padding: 10px 14px;
@@ -183,24 +173,24 @@
         .course-item.active {
             border-color: #fff;
             background: #1a1a1a;
-            box-shadow: 0 0 8px rgba(255,255,255,0.05);
+            box-shadow: 0 0 6px rgba(255,255,255,0.1);
         }
         .course-name {
             font-weight: 500;
             word-break: break-word;
             flex: 1;
+            font-size: 0.9rem;
         }
         .course-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
         .icon-btn {
             background: none;
             border: none;
             color: #aaa;
             cursor: pointer;
-            font-size: 0.9rem;
-            transition: 0.2s;
+            font-size: 0.8rem;
         }
         .icon-btn:hover {
             color: white;
@@ -208,87 +198,88 @@
 
         .tasks-panel {
             flex: 1;
-            background: rgba(8,8,8,0.7);
+            background: rgba(8,8,8,0.65);
             backdrop-filter: blur(12px);
             border-radius: 28px;
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.1);
             padding: 20px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
+        .course-notes {
+            background: rgba(0,0,0,0.45);
+            border-radius: 20px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+            border-left: 3px solid #fff;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #ccc;
+            max-height: 100px;
+            overflow-y: auto;
+        }
         .dashboard {
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.4);
             border-radius: 24px;
-            padding: 18px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255,255,255,0.1);
-            backdrop-filter: blur(4px);
+            padding: 16px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
         }
         .stats-row {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
+            margin-bottom: 12px;
             gap: 12px;
         }
         .stat-card {
             flex: 1;
             text-align: center;
-            background: rgba(0,0,0,0.4);
-            border-radius: 20px;
-            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 18px;
+            padding: 8px;
         }
         .stats-number {
-            font-size: 2rem;
+            font-size: 1.6rem;
             font-weight: 300;
-            letter-spacing: 1px;
         }
         .stats-label {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             color: #aaa;
             text-transform: uppercase;
         }
         .progress-container {
             background: #1a1a1a;
             border-radius: 20px;
-            height: 6px;
-            margin: 8px 0 16px;
-            overflow: hidden;
+            height: 4px;
+            margin: 8px 0 12px;
         }
         .progress-fill {
             background: #fff;
             width: 0%;
             height: 100%;
-            transition: width 0.3s ease;
+            transition: width 0.3s;
         }
         .lottery-area {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 12px;
-            gap: 12px;
-            flex-wrap: wrap;
+            margin-top: 8px;
+            gap: 10px;
             background: rgba(0,0,0,0.3);
             border-radius: 40px;
-            padding: 8px 12px;
+            padding: 6px 12px;
         }
         .lottery-btn {
-            background: #1f1f1f;
+            background: #1a1a1a;
             border: 1px solid #fff;
-            padding: 6px 18px;
+            padding: 4px 14px;
             border-radius: 40px;
             cursor: pointer;
-            font-family: monospace;
-            transition: 0.2s;
-        }
-        .lottery-btn:hover {
-            background: #fff;
-            color: #000;
+            font-size: 0.75rem;
         }
         .lottery-result {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             color: #ccc;
             flex: 1;
         }
@@ -296,60 +287,48 @@
         .task-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin: 8px 0 16px;
+            align-items: baseline;
+            margin-bottom: 12px;
         }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #444;
-            padding: 5px 14px;
-            border-radius: 40px;
-            cursor: pointer;
-            font-family: monospace;
-            transition: 0.2s;
-        }
-        .btn-outline:hover {
-            border-color: #fff;
-            color: #fff;
+        .task-header h4 {
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
         }
         .task-list {
             flex: 1;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
         .task-card {
-            background: #111;
-            border-radius: 20px;
-            border: 1px solid #2c2c2c;
+            background: #0e0e0e;
+            border-radius: 18px;
+            border: 1px solid #2a2a2a;
             padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             transition: 0.1s;
-            cursor: grab;
         }
         .task-card.completed {
-            opacity: 0.6;
-            background: #0a0a0a;
-            border-color: #3a3a3a;
+            opacity: 0.55;
+            background: #080808;
         }
         .task-card.completed .task-title {
             text-decoration: line-through;
         }
         .task-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
             flex: 1;
         }
         .task-title {
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 500;
+            margin-bottom: 4px;
         }
         .task-meta {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             color: #888;
         }
         .task-actions {
@@ -357,39 +336,35 @@
             gap: 8px;
             align-items: center;
         }
-        .complete-checkbox {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            accent-color: #fff;
-            background: #000;
-        }
-        .execute-btn {
+        .action-btn {
             background: #1f1f1f;
             border: 1px solid #fff;
-            padding: 5px 14px;
-            border-radius: 36px;
+            padding: 4px 12px;
+            border-radius: 30px;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-family: monospace;
         }
-        .execute-btn:hover {
+        .action-btn:hover {
             background: #fff;
             color: #000;
         }
-        .reset-complete {
+        .reset-btn {
             background: none;
             border: none;
-            color: #aaa;
+            color: #888;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.9rem;
+        }
+        .reset-btn:hover {
+            color: #fff;
         }
 
         .modal {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.94);
-            backdrop-filter: blur(14px);
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(12px);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -404,10 +379,10 @@
         }
         .modal-content {
             background: #0c0c0c;
-            width: 500px;
-            max-width: 90%;
+            width: 400px;
+            max-width: 85%;
             border: 1px solid #3a3a3a;
-            border-radius: 32px;
+            border-radius: 28px;
             padding: 24px;
         }
         .modal-header {
@@ -419,12 +394,12 @@
         }
         .close-modal {
             cursor: pointer;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
         }
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
-        input, select {
+        input {
             width: 100%;
             background: #000;
             border: 1px solid #3a3a3a;
@@ -436,36 +411,10 @@
         button {
             background: #1e1e1e;
             border: 1px solid #fff;
-            padding: 6px 18px;
+            padding: 5px 16px;
             border-radius: 30px;
             cursor: pointer;
             color: white;
-        }
-        .timer-display {
-            font-size: 3rem;
-            text-align: center;
-            font-family: monospace;
-            margin: 20px 0;
-            letter-spacing: 4px;
-        }
-        .progress-bar {
-            width: 100%;
-            height: 4px;
-            background: #2a2a2a;
-            border-radius: 4px;
-            margin: 15px 0;
-        }
-        .progress-fill-timer {
-            height: 100%;
-            background: white;
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-        .flex-btns {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 10px;
         }
         .toast {
             position: fixed;
@@ -474,17 +423,15 @@
             transform: translateX(-50%) scale(0.9);
             background: #1a1a1a;
             border: 1px solid #fff;
-            color: white;
-            padding: 12px 28px;
+            padding: 8px 20px;
             border-radius: 60px;
             font-family: monospace;
-            font-size: 1rem;
+            font-size: 0.85rem;
             z-index: 1100;
             opacity: 0;
             transition: 0.2s;
             pointer-events: none;
             white-space: nowrap;
-            backdrop-filter: blur(8px);
         }
         .toast.show {
             opacity: 1;
@@ -496,10 +443,9 @@
 
         @media (max-width: 700px) {
             .main-layout { flex-direction: column; padding: 12px; gap: 12px; }
-            .courses-panel { width: 100%; max-height: 35%; }
+            .courses-panel { width: 100%; max-height: 32%; }
             .toast { white-space: normal; max-width: 80%; text-align: center; }
-            .stat-card { padding: 6px; }
-            .stats-number { font-size: 1.5rem; }
+            .stats-number { font-size: 1.3rem; }
         }
     </style>
 </head>
@@ -510,7 +456,7 @@
 </div>
 <div id="app" class="app-container">
     <div class="header">
-        <div class="logo">OBLIVION·CORE <span style="font-size:0.7rem;">// 双模协议</span></div>
+        <div class="logo">CORE·TRACKER <span style="font-size:0.6rem;">// 课程中枢</span></div>
         <div class="header-actions">
             <button class="icon-tool" id="exportDataBtn">📤 EXPORT</button>
             <button class="icon-tool" id="importDataBtn">📥 IMPORT</button>
@@ -520,29 +466,26 @@
     <div class="main-layout">
         <div class="courses-panel">
             <div class="panel-header">
-                <h3>📁 工作区</h3>
-                <button class="add-btn" id="addCourseBtn">+</button>
+                <h3>📁 课程档案</h3>
             </div>
             <div class="course-list" id="courseListContainer"></div>
         </div>
         <div class="tasks-panel">
+            <div class="course-notes" id="courseNotes"></div>
             <div class="dashboard">
                 <div class="stats-row">
-                    <div class="stat-card"><span class="stats-number" id="totalTasks">0</span><div class="stats-label">Total</div></div>
-                    <div class="stat-card"><span class="stats-number" id="completedTasks">0</span><div class="stats-label">Completed</div></div>
-                    <div class="stat-card"><span class="stats-number" id="completionRate">0%</span><div class="stats-label">Rate</div></div>
+                    <div class="stat-card"><span class="stats-number" id="totalTasks">0</span><div class="stats-label">任务</div></div>
+                    <div class="stat-card"><span class="stats-number" id="completedTasks">0</span><div class="stats-label">完成</div></div>
+                    <div class="stat-card"><span class="stats-number" id="completionRate">0%</span><div class="stats-label">进度</div></div>
                 </div>
-                <div class="progress-container">
-                    <div class="progress-fill" id="dashboardProgress"></div>
-                </div>
+                <div class="progress-container"><div class="progress-fill" id="dashboardProgress"></div></div>
                 <div class="lottery-area">
-                    <button class="lottery-btn" id="lotteryBtn">🎲 DRAW</button>
-                    <span class="lottery-result" id="lotteryResult">Click to draw a random task</span>
+                    <button class="lottery-btn" id="lotteryBtn">🎲 抽签</button>
+                    <span class="lottery-result" id="lotteryResult">点击抽选未完成项</span>
                 </div>
             </div>
             <div class="task-header">
-                <h3 style="font-weight:400;">Active Modules</h3>
-                <button class="btn-outline" id="addTaskBtn">+ New Module</button>
+                <h4>▸ 执行项</h4>
             </div>
             <div class="task-list" id="taskListContainer"></div>
         </div>
@@ -552,94 +495,291 @@
 <div id="toastMessage" class="toast"></div>
 
 <script>
-    // ---------- 数据结构 ----------
-    let courses = [];          // 文件夹
+    // ---------- 课程数据 (基于文档) ----------
+    let courses = [];
     let currentCourseId = null;
-    let nextCourseId = 1;
-    let nextTaskId = 1;
-    let sortableTask = null, sortableCourse = null;
-    let activeTimerInterval = null;
     let saveTimeout = null;
 
-    const STORAGE_KEY = 'oblivion_tasks_v3';
-    const PRAISE_PHRASES = [
-        "Excellent! 💪", "Great focus! 🎉", "You're unstoppable! 🔥", "Perfect execution! ✨",
-        "Well done! 🌟", "Amazing! 🚀", "Keep rising! 💎", "Flawless! 🏆",
-        "Outstanding! 🎯", "Crushed it! ⚡", "Superb! 🖤", "Masterful! 🧠"
-    ];
+    const STORAGE_KEY = 'course_tracker_v1';
+    const PRAISE = ["Excellent! 💪","Great! 🎉","Well done! 🌟","Perfect! ✨","You're on fire! 🔥","Keep it up! 🚀","Amazing! 💎"];
 
-    function showToast(message) {
+    function showToast(msg) {
         const toast = document.getElementById('toastMessage');
-        toast.textContent = message;
+        toast.textContent = msg;
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
+        setTimeout(() => toast.classList.remove('show'), 1800);
     }
 
-    function randomPraise() {
-        return PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
-    }
+    function randomPraise() { return PRAISE[Math.floor(Math.random() * PRAISE.length)]; }
 
     function debounceSave() {
         if (saveTimeout) clearTimeout(saveTimeout);
         saveTimeout = setTimeout(() => {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ courses, nextCourseId, nextTaskId, currentCourseId }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ courses, currentCourseId }));
             const status = document.getElementById('saveStatus');
-            if (status) {
-                status.innerText = '✓ SAVED';
-                setTimeout(() => { if (status) status.innerText = '⚡ SYNC'; }, 1000);
-            }
+            if (status) { status.innerText = '✓ SAVED'; setTimeout(() => status.innerText = '⚡ SYNC', 1000); }
         }, 200);
     }
 
-    function loadFromLocal() {
+    // 初始化课程与任务 (根据文档内容)
+    function initCourses() {
+        // 体育(4): 刷锻计数 + 仰卧起坐每日
+        // 数据科学基础: 每日学习打卡
+        // 其他课程: 简单任务 + 重要节点
+        courses = [
+            { id: 1, name: "体育(4)", notes: "📌 刷锻：共30次1500米+10次场馆（已折算为17次核心刷锻）\n📌 仰卧起坐：每日练习，56个为目标\n📌 理论考试+1500米测试（五月中旬）", 
+              tasks: [
+                  { id: 101, title: "🏃 刷锻打卡", type: "counter", max: 17, remaining: 17, completed: false, desc: "每次锻炼后点击，记录完成内容" },
+                  { id: 102, title: "💪 仰卧起坐·每日练习", type: "daily", lastDate: "", completedToday: false, desc: "每天完成一组仰卧起坐" }
+              ] },
+            { id: 2, name: "数据科学基础", notes: "📌 出勤10% + 作业10% + 期中30% + 期末50%\n📌 定期查看Canvas，尽早完成作业", 
+              tasks: [
+                  { id: 201, title: "📖 每日学习打卡", type: "daily", lastDate: "", completedToday: false, desc: "每日复习/完成作业后打卡" }
+              ] },
+            { id: 3, name: "建筑设计原理", notes: "📌 考查课，注重设计思维\n📌 按时完成设计作业", 
+              tasks: [
+                  { id: 301, title: "✏️ 设计作业进度", type: "simple", completed: false, desc: "完成当前设计任务" }
+              ] },
+            { id: 4, name: "形势与政策(4)", notes: "📌 出勤+课堂表现+期末论文", 
+              tasks: [
+                  { id: 401, title: "📝 期末论文提交", type: "simple", completed: false, desc: "完成论文并提交" }
+              ] },
+            { id: 5, name: "城乡规划导论", notes: "📌 4次知识总结提交(Canvas)\n📌 期中论文(1500字)4.29前\n📌 期末论文(5000字)6.17前", 
+              tasks: [
+                  { id: 501, title: "📚 知识单元总结(4次)", type: "counter", max: 4, remaining: 4, completed: false, desc: "每次在Canvas提交后点击" },
+                  { id: 502, title: "📄 期中论文提交", type: "simple", completed: false, desc: "1500字" },
+                  { id: 503, title: "📑 期末论文提交", type: "simple", completed: false, desc: "5000字" }
+              ] },
+            { id: 6, name: "城市地理学", notes: "📌 出勤10% + 作业30% + 现场报告20% + 课程论文40%", 
+              tasks: [
+                  { id: 601, title: "📊 课程作业(5次)", type: "counter", max: 5, remaining: 5, completed: false, desc: "完成平时作业" },
+                  { id: 602, title: "📝 课程论文", type: "simple", completed: false, desc: "期末论文" }
+              ] },
+            { id: 7, name: "建筑设计1", notes: "📌 考勤10% + 平时10% + 期中评图30% + 期末评图50%\n📌 尽早开始设计方案", 
+              tasks: [
+                  { id: 701, title: "🎨 方案深化", type: "simple", completed: false, desc: "完成阶段设计" },
+                  { id: 702, title: "📐 评图准备", type: "simple", completed: false, desc: "期中/期末评图" }
+              ] },
+            { id: 8, name: "城市建设史", notes: "📌 出勤 + 几次考试\n📌 课下复习课件", 
+              tasks: [
+                  { id: 801, title: "📖 章节复习", type: "counter", max: 5, remaining: 5, completed: false, desc: "完成重点章节复习" }
+              ] },
+            { id: 9, name: "马克思主义基本原理", notes: "📌 考勤10% + 实践报告20% + 小组展示30% + 开卷考试40%", 
+              tasks: [
+                  { id: 901, title: "📋 实践报告", type: "simple", completed: false, desc: "个人实践报告" },
+                  { id: 902, title: "👥 小组展示PPT", type: "simple", completed: false, desc: "课堂展示" },
+                  { id: 903, title: "📖 考试复习", type: "simple", completed: false, desc: "开卷准备" }
+              ] },
+            { id: 10, name: "风景园林文化与空间", notes: "📌 考勤35% + 城市层面作业65%（第4周布置，14周交）", 
+              tasks: [
+                  { id: 1001, title: "🏙️ 城市层面作业", type: "simple", completed: false, desc: "按时提交" }
+              ] },
+            { id: 11, name: "人体工程学", notes: "📌 中日人体尺寸研究", 
+              tasks: [
+                  { id: 1101, title: "📏 研究报告", type: "simple", completed: false, desc: "完成尺寸研究" }
+              ] },
+            { id: 12, name: "身体评价与功能训练", notes: "📌 平时15% + 作业15% + 期中20% + 期末50%\n📌 实践课: 体能测评、功能训练教学", 
+              tasks: [
+                  { id: 1201, title: "🏋️ 运动打卡(5次)", type: "counter", max: 5, remaining: 5, completed: false, desc: "课后运动打卡" },
+                  { id: 1202, title: "📊 期中汇报", type: "simple", completed: false, desc: "5分钟自我评价" },
+                  { id: 1203, title: "📈 期末计划汇报", type: "simple", completed: false, desc: "FITT-VP计划" }
+              ] }
+        ];
+        // 为所有任务补充默认字段
+        for (let c of courses) {
+            for (let t of c.tasks) {
+                if (t.type === 'daily' && !t.lastDate) t.lastDate = "";
+                if (t.type === 'daily' && t.completedToday === undefined) t.completedToday = false;
+                if (t.type === 'counter' && t.remaining === undefined) t.remaining = t.max;
+                if (t.completed === undefined && t.type !== 'counter' && t.type !== 'daily') t.completed = false;
+            }
+        }
+        return courses;
+    }
+
+    function loadData() {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) { initSampleData(); return; }
-        try {
-            const data = JSON.parse(raw);
-            courses = data.courses || [];
-            nextCourseId = data.nextCourseId || 1;
-            nextTaskId = data.nextTaskId || 1;
-            currentCourseId = data.currentCourseId || (courses[0]?.id || null);
-            if (courses.length === 0) initSampleData();
-            // 确保数据结构完整
-            for (let c of courses) {
-                if (!c.tasks) c.tasks = [];
-                for (let t of c.tasks) {
-                    if (t.completed === undefined) t.completed = false;
-                    if (t.isTimed === undefined) t.isTimed = true;  // 默认真计时
-                    if (!t.durationSec) t.durationSec = 900;
+        if (!raw) {
+            courses = initCourses();
+            currentCourseId = courses[0].id;
+        } else {
+            try {
+                const data = JSON.parse(raw);
+                courses = data.courses;
+                currentCourseId = data.currentCourseId;
+                if (!courses || courses.length === 0) courses = initCourses();
+                if (!currentCourseId) currentCourseId = courses[0].id;
+                // 修复每日任务重置
+                const today = new Date().toDateString();
+                for (let c of courses) {
+                    for (let t of c.tasks) {
+                        if (t.type === 'daily') {
+                            if (t.lastDate !== today) {
+                                t.completedToday = false;
+                                t.lastDate = "";
+                            }
+                        }
+                        if (t.type === 'counter' && t.remaining === undefined) t.remaining = t.max;
+                    }
+                }
+            } catch(e) { courses = initCourses(); currentCourseId = courses[0].id; }
+        }
+        // 确保每日重置逻辑：每次加载时检查日期
+        const todayStr = new Date().toDateString();
+        for (let c of courses) {
+            for (let t of c.tasks) {
+                if (t.type === 'daily') {
+                    if (t.lastDate !== todayStr) {
+                        t.completedToday = false;
+                        t.lastDate = "";
+                    }
                 }
             }
-        } catch(e) { initSampleData(); }
+        }
     }
 
-    function initSampleData() {
-        courses = [
-            { id: nextCourseId++, name: "Quantum Flow", tasks: [
-                { id: nextTaskId++, title: "Deep Focus", durationSec: 1500, isTimed: true, completed: false },
-                { id: nextTaskId++, title: "Quick Check-in", durationSec: 0, isTimed: false, completed: false }
-            ] },
-            { id: nextCourseId++, name: "Neural Calibration", tasks: [
-                { id: nextTaskId++, title: "Meditative State", durationSec: 600, isTimed: true, completed: false },
-                { id: nextTaskId++, title: "Review Logs", durationSec: 0, isTimed: false, completed: false }
-            ] }
-        ];
-        currentCourseId = courses[0].id;
+    // 渲染左侧课程
+    function renderCourses() {
+        const container = document.getElementById('courseListContainer');
+        if (!container) return;
+        container.innerHTML = courses.map(c => `
+            <div class="course-item ${currentCourseId === c.id ? 'active' : ''}" data-id="${c.id}">
+                <span class="course-name">${escapeHtml(c.name)}</span>
+            </div>
+        `).join('');
+        // 绑定点击事件
+        document.querySelectorAll('.course-item').forEach(el => {
+            el.addEventListener('click', (e) => {
+                if (e.target.closest('.icon-btn')) return;
+                const cid = parseInt(el.dataset.id);
+                if (cid) {
+                    currentCourseId = cid;
+                    renderCourses();
+                    renderCurrentCourse();
+                    debounceSave();
+                }
+            });
+        });
     }
 
-    // 仪表盘更新
-    function updateDashboard() {
-        const currentCourse = courses.find(c => c.id === currentCourseId);
-        if (!currentCourse) {
-            document.getElementById('totalTasks').innerText = '0';
-            document.getElementById('completedTasks').innerText = '0';
-            document.getElementById('completionRate').innerText = '0%';
-            document.getElementById('dashboardProgress').style.width = '0%';
+    // 渲染当前课程的备注和任务
+    function renderCurrentCourse() {
+        const course = courses.find(c => c.id === currentCourseId);
+        if (!course) return;
+        // 备注
+        document.getElementById('courseNotes').innerHTML = `<span style="opacity:0.7;">📋 注意事项</span><br>${escapeHtml(course.notes || '暂无备注')}`;
+        // 任务列表
+        const taskContainer = document.getElementById('taskListContainer');
+        if (!course.tasks || course.tasks.length === 0) {
+            taskContainer.innerHTML = '<div style="text-align:center;margin-top:40px;opacity:0.6;">暂无任务</div>';
+            updateDashboard(course);
             return;
         }
-        const tasks = currentCourse.tasks || [];
-        const total = tasks.length;
-        const completed = tasks.filter(t => t.completed).length;
+        taskContainer.innerHTML = course.tasks.map(task => {
+            let statusText = "";
+            let actionHtml = "";
+            if (task.type === 'counter') {
+                const remaining = task.remaining;
+                const doneCount = task.max - remaining;
+                statusText = `${doneCount}/${task.max}`;
+                actionHtml = `<button class="action-btn" data-id="${task.id}" data-type="counter">✔️ 打卡</button>`;
+                if (remaining === 0) actionHtml = `<span style="color:#888;">✓ 已完成</span>`;
+            } else if (task.type === 'daily') {
+                statusText = task.completedToday ? "今日已完成" : "待打卡";
+                actionHtml = !task.completedToday ? `<button class="action-btn" data-id="${task.id}" data-type="daily">✅ 今日完成</button>` : `<span style="color:#888;">今日✓</span>`;
+            } else {
+                statusText = task.completed ? "已完成" : "未完成";
+                actionHtml = !task.completed ? `<button class="action-btn" data-id="${task.id}" data-type="simple">✔️ 标记完成</button>` : `<span style="color:#888;">✓ 已完成</span>`;
+            }
+            const completedFlag = (task.type === 'counter' && task.remaining === 0) || (task.type === 'daily' && task.completedToday) || (task.type === 'simple' && task.completed);
+            return `
+                <div class="task-card ${completedFlag ? 'completed' : ''}" data-taskid="${task.id}">
+                    <div class="task-info">
+                        <div class="task-title">${escapeHtml(task.title)}</div>
+                        <div class="task-meta">${escapeHtml(task.desc || '')} ${statusText ? ` • ${statusText}` : ''}</div>
+                    </div>
+                    <div class="task-actions">
+                        ${actionHtml}
+                        <button class="reset-btn" data-id="${task.id}" data-type="reset" title="重置">↺</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        // 绑定任务按钮事件
+        taskContainer.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const tid = parseInt(btn.dataset.id);
+                const task = course.tasks.find(t => t.id === tid);
+                if (!task) return;
+                if (task.type === 'counter') {
+                    if (task.remaining > 0) {
+                        // 弹出输入框记录内容
+                        showInputModal(`记录 "${task.title}" 完成内容`, (inputVal) => {
+                            if (inputVal !== null) {
+                                task.remaining--;
+                                if (task.remaining === 0) task.completed = true;
+                                renderCurrentCourse();
+                                updateDashboard(course);
+                                debounceSave();
+                                showToast(randomPraise());
+                            }
+                        });
+                    }
+                } else if (task.type === 'daily') {
+                    if (!task.completedToday) {
+                        task.completedToday = true;
+                        task.lastDate = new Date().toDateString();
+                        renderCurrentCourse();
+                        updateDashboard(course);
+                        debounceSave();
+                        showToast(randomPraise());
+                    }
+                } else if (task.type === 'simple') {
+                    if (!task.completed) {
+                        task.completed = true;
+                        renderCurrentCourse();
+                        updateDashboard(course);
+                        debounceSave();
+                        showToast(randomPraise());
+                    }
+                }
+            });
+        });
+        // 重置按钮
+        taskContainer.querySelectorAll('.reset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const tid = parseInt(btn.dataset.id);
+                const task = course.tasks.find(t => t.id === tid);
+                if (task) {
+                    if (task.type === 'counter') {
+                        task.remaining = task.max;
+                        task.completed = false;
+                    } else if (task.type === 'daily') {
+                        task.completedToday = false;
+                        task.lastDate = "";
+                    } else if (task.type === 'simple') {
+                        task.completed = false;
+                    }
+                    renderCurrentCourse();
+                    updateDashboard(course);
+                    debounceSave();
+                    showToast("已重置");
+                }
+            });
+        });
+        updateDashboard(course);
+    }
+
+    function updateDashboard(course) {
+        if (!course) return;
+        const tasks = course.tasks || [];
+        let total = tasks.length;
+        let completed = 0;
+        for (let t of tasks) {
+            if ((t.type === 'counter' && t.remaining === 0) || (t.type === 'daily' && t.completedToday) || (t.type === 'simple' && t.completed)) completed++;
+        }
         const rate = total === 0 ? 0 : Math.round((completed / total) * 100);
         document.getElementById('totalTasks').innerText = total;
         document.getElementById('completedTasks').innerText = completed;
@@ -647,334 +787,75 @@
         document.getElementById('dashboardProgress').style.width = `${rate}%`;
     }
 
-    // 渲染文件夹
-    function renderCourses() {
-        const container = document.getElementById('courseListContainer');
-        if (!container) return;
-        if (courses.length === 0) {
-            container.innerHTML = '<div style="padding:20px;text-align:center;">∅ No workspace</div>';
-            return;
-        }
-        container.innerHTML = courses.map(c => `
-            <div class="course-item ${currentCourseId === c.id ? 'active' : ''}" data-id="${c.id}">
-                <span class="course-name">📂 ${escapeHtml(c.name)}</span>
-                <div class="course-actions">
-                    <button class="icon-btn edit-course" data-id="${c.id}" title="Rename">✎</button>
-                    <button class="icon-btn del-course" data-id="${c.id}" title="Delete">🗑</button>
-                </div>
-            </div>
-        `).join('');
-        if (!container._listener) {
-            container.addEventListener('click', (e) => {
-                const target = e.target;
-                const courseDiv = target.closest('.course-item');
-                if (!courseDiv) return;
-                const cid = parseInt(courseDiv.dataset.id);
-                if (target.classList.contains('edit-course')) {
-                    e.stopPropagation();
-                    const course = courses.find(c => c.id === cid);
-                    if (course) showEditCourseModal(course);
-                } else if (target.classList.contains('del-course')) {
-                    e.stopPropagation();
-                    if (confirm('Delete this workspace? All modules inside will be lost.')) {
-                        courses = courses.filter(c => c.id !== cid);
-                        if (currentCourseId === cid) currentCourseId = courses[0]?.id || null;
-                        renderCourses();
-                        renderTasks();
-                        updateDashboard();
-                        debounceSave();
-                        initCourseSortable();
-                    }
-                } else {
-                    currentCourseId = cid;
-                    renderCourses();
-                    renderTasks();
-                    updateDashboard();
-                    debounceSave();
-                }
-            });
-            container._listener = true;
-        }
-        initCourseSortable();
-    }
-
-    function initCourseSortable() {
-        if (sortableCourse) sortableCourse.destroy();
-        const container = document.getElementById('courseListContainer');
-        if (container && courses.length) {
-            sortableCourse = new Sortable(container, {
-                handle: '.course-item',
-                animation: 150,
-                onEnd: () => {
-                    const items = container.querySelectorAll('.course-item');
-                    const newOrder = [];
-                    items.forEach(item => {
-                        const id = parseInt(item.dataset.id);
-                        const found = courses.find(c => c.id === id);
-                        if (found) newOrder.push(found);
-                    });
-                    if (newOrder.length === courses.length) {
-                        courses = newOrder;
-                        debounceSave();
-                        renderCourses();
-                    }
-                }
-            });
-        }
-    }
-
-    // 渲染任务模块
-    function renderTasks() {
-        const container = document.getElementById('taskListContainer');
-        const currentCourse = courses.find(c => c.id === currentCourseId);
-        if (!currentCourse) {
-            container.innerHTML = '<div style="text-align:center;margin-top:40px;">Select a workspace</div>';
-            return;
-        }
-        const tasks = currentCourse.tasks || [];
-        if (tasks.length === 0) {
-            container.innerHTML = '<div style="text-align:center;margin-top:40px;">⛓️ No modules. Click + to create.</div>';
-            return;
-        }
-        container.innerHTML = tasks.map(t => `
-            <div class="task-card ${t.completed ? 'completed' : ''}" data-taskid="${t.id}">
-                <div class="task-info">
-                    <div class="task-title">${escapeHtml(t.title)}</div>
-                    <div class="task-meta">${t.isTimed ? `⏱️ ${formatDuration(t.durationSec)}` : '📝 Instant'}</div>
-                </div>
-                <div class="task-actions">
-                    <input type="checkbox" class="complete-checkbox" data-id="${t.id}" ${t.completed ? 'checked' : ''}>
-                    ${t.isTimed ? 
-                        `<button class="execute-btn" data-id="${t.id}">▶ START</button>` : 
-                        `<button class="execute-btn mark-done-btn" data-id="${t.id}">✓ MARK DONE</button>`
-                    }
-                    <button class="icon-btn reset-complete" data-id="${t.id}" title="Reset completion">↺</button>
-                </div>
-            </div>
-        `).join('');
-
-        if (!container._taskListener) {
-            container.addEventListener('click', (e) => {
-                const target = e.target;
-                const taskCard = target.closest('.task-card');
-                if (!taskCard) return;
-                const tid = parseInt(taskCard.dataset.taskid);
-                const task = currentCourse.tasks.find(t => t.id === tid);
-                if (!task) return;
-                if (target.classList.contains('execute-btn')) {
-                    if (task.isTimed) {
-                        openTimerModal(task);
-                    } else {
-                        // 非计时任务：直接标记完成
-                        if (!task.completed) {
-                            task.completed = true;
-                            renderTasks();
-                            updateDashboard();
-                            debounceSave();
-                            showToast(randomPraise());
-                        } else {
-                            showToast("Already completed. Reset to mark again.");
-                        }
-                    }
-                } else if (target.classList.contains('reset-complete')) {
-                    task.completed = false;
-                    renderTasks();
-                    updateDashboard();
-                    debounceSave();
-                }
-            });
-            container.addEventListener('change', (e) => {
-                if (e.target.classList.contains('complete-checkbox')) {
-                    const tid = parseInt(e.target.dataset.id);
-                    const task = currentCourse.tasks.find(t => t.id === tid);
-                    if (task) {
-                        task.completed = e.target.checked;
-                        if (task.completed) {
-                            showToast(randomPraise());
-                        }
-                        renderTasks();
-                        updateDashboard();
-                        debounceSave();
-                    }
-                }
-            });
-            container._taskListener = true;
-        }
-        initTaskSortable();
-        updateDashboard();
-    }
-
-    function initTaskSortable() {
-        if (sortableTask) sortableTask.destroy();
-        const container = document.getElementById('taskListContainer');
-        const currentCourse = courses.find(c => c.id === currentCourseId);
-        if (container && currentCourse && currentCourse.tasks.length) {
-            sortableTask = new Sortable(container, {
-                handle: '.task-card',
-                animation: 150,
-                onEnd: () => {
-                    const items = container.querySelectorAll('.task-card');
-                    const newOrder = [];
-                    items.forEach(item => {
-                        const tid = parseInt(item.dataset.taskid);
-                        const found = currentCourse.tasks.find(t => t.id === tid);
-                        if (found) newOrder.push(found);
-                    });
-                    if (newOrder.length === currentCourse.tasks.length) {
-                        currentCourse.tasks = newOrder;
-                        debounceSave();
-                        renderTasks();
-                    }
-                }
-            });
-        }
-    }
-
-    // 计时器模态框
-    function openTimerModal(task) {
-        if (activeTimerInterval) clearInterval(activeTimerInterval);
-        const total = task.durationSec;
-        let remaining = total;
-        const modal = document.getElementById('globalModal');
-        const modalContent = document.getElementById('modalContentDynamic');
-        modalContent.innerHTML = `
-            <div class="modal-header"><span>⏳ ${escapeHtml(task.title)}</span><span class="close-modal">&times;</span></div>
-            <div class="timer-display" id="timerDisplay">${formatTime(remaining)}</div>
-            <div class="progress-bar"><div class="progress-fill-timer" id="timerProgress" style="width:100%"></div></div>
-            <div class="flex-btns">
-                <button id="timerStartBtn">▶ START</button>
-                <button id="timerPauseBtn">⏸ PAUSE</button>
-                <button id="timerResetBtn">⟳ RESET</button>
-            </div>
-        `;
-        modal.classList.add('active');
-        const closeSpan = modalContent.querySelector('.close-modal');
-        const startBtn = modalContent.querySelector('#timerStartBtn');
-        const pauseBtn = modalContent.querySelector('#timerPauseBtn');
-        const resetBtn = modalContent.querySelector('#timerResetBtn');
-        const display = modalContent.querySelector('#timerDisplay');
-        const progressFill = modalContent.querySelector('#timerProgress');
-        let interval = null;
-
-        function updateUI() {
-            display.innerText = formatTime(remaining);
-            const percent = (remaining / total) * 100;
-            progressFill.style.width = `${Math.max(0, percent)}%`;
-            if (remaining <= 0 && interval) {
-                clearInterval(interval);
-                interval = null;
-                if (!task.completed) {
-                    task.completed = true;
-                    renderTasks();
-                    updateDashboard();
-                    debounceSave();
-                    showToast(randomPraise());
-                } else {
-                    showToast("Module already completed ⭐");
-                }
-                closeModal();
-            }
-        }
-        function start() { if (!interval && remaining > 0) { interval = setInterval(() => { if (remaining > 0) { remaining--; updateUI(); } else { clearInterval(interval); interval = null; } }, 1000); } }
-        function pause() { if (interval) { clearInterval(interval); interval = null; } }
-        function reset() { pause(); remaining = total; updateUI(); }
-        startBtn.onclick = start;
-        pauseBtn.onclick = pause;
-        resetBtn.onclick = reset;
-        const closeModal = () => { if (interval) clearInterval(interval); modal.classList.remove('active'); activeTimerInterval = null; };
-        closeSpan.onclick = closeModal;
-        modal.onclick = (e) => { if (e.target === modal) closeModal(); };
-        updateUI();
-        activeTimerInterval = interval;
-    }
-
-    // 抽签
+    // 抽签功能 (未完成的任务)
     function lottery() {
-        const currentCourse = courses.find(c => c.id === currentCourseId);
-        if (!currentCourse || !currentCourse.tasks.length) {
-            document.getElementById('lotteryResult').innerHTML = "⚠️ No modules in current workspace";
+        const course = courses.find(c => c.id === currentCourseId);
+        if (!course || !course.tasks.length) {
+            document.getElementById('lotteryResult').innerHTML = "⚠️ 无任务可抽";
             return;
         }
-        const tasks = currentCourse.tasks;
-        const randomIndex = Math.floor(Math.random() * tasks.length);
-        const picked = tasks[randomIndex];
-        const modeText = picked.isTimed ? `⏱️ ${formatDuration(picked.durationSec)}` : "📝 Instant";
-        document.getElementById('lotteryResult').innerHTML = `🎯 ${escapeHtml(picked.title)}  (${modeText}) &nbsp; <button id="quickTimerBtn" style="margin-left:8px; padding:2px 10px;">${picked.isTimed ? 'START' : 'MARK'}</button>`;
-        const quickBtn = document.getElementById('quickTimerBtn');
+        const incomplete = course.tasks.filter(t => {
+            if (t.type === 'counter') return t.remaining > 0;
+            if (t.type === 'daily') return !t.completedToday;
+            if (t.type === 'simple') return !t.completed;
+            return false;
+        });
+        if (incomplete.length === 0) {
+            document.getElementById('lotteryResult').innerHTML = "🎉 所有任务已完成！太棒了！";
+            return;
+        }
+        const picked = incomplete[Math.floor(Math.random() * incomplete.length)];
+        document.getElementById('lotteryResult').innerHTML = `🎯 ${escapeHtml(picked.title)} &nbsp; <button id="quickDoBtn" style="margin-left:6px; padding:2px 10px;">执行</button>`;
+        const quickBtn = document.getElementById('quickDoBtn');
         if (quickBtn) {
             quickBtn.onclick = () => {
-                if (picked.isTimed) {
-                    openTimerModal(picked);
-                } else {
-                    if (!picked.completed) {
-                        picked.completed = true;
-                        renderTasks();
-                        updateDashboard();
-                        debounceSave();
-                        showToast(randomPraise());
-                    } else {
-                        showToast("Already completed");
-                    }
+                // 模拟点击对应任务的动作
+                const task = course.tasks.find(t => t.id === picked.id);
+                if (!task) return;
+                if (task.type === 'counter' && task.remaining > 0) {
+                    showInputModal(`记录 "${task.title}" 完成内容`, (val) => {
+                        if (val !== null) { task.remaining--; if (task.remaining === 0) task.completed = true; renderCurrentCourse(); debounceSave(); showToast(randomPraise()); }
+                    });
+                } else if (task.type === 'daily' && !task.completedToday) {
+                    task.completedToday = true; task.lastDate = new Date().toDateString(); renderCurrentCourse(); debounceSave(); showToast(randomPraise());
+                } else if (task.type === 'simple' && !task.completed) {
+                    task.completed = true; renderCurrentCourse(); debounceSave(); showToast(randomPraise());
                 }
+                lottery(); // 刷新抽签显示
             };
         }
     }
 
-    // 新增文件夹
-    function addCourse() {
-        let newName = prompt("Workspace name", "New Workspace");
-        if (!newName) return;
-        courses.push({ id: nextCourseId++, name: newName, tasks: [] });
-        if (!currentCourseId) currentCourseId = courses[0].id;
-        renderCourses();
-        renderTasks();
-        updateDashboard();
-        debounceSave();
+    // 模态框输入
+    function showInputModal(title, callback) {
+        const modal = document.getElementById('globalModal');
+        const content = document.getElementById('modalContentDynamic');
+        content.innerHTML = `
+            <div class="modal-header"><span>${escapeHtml(title)}</span><span class="close-modal">&times;</span></div>
+            <div class="form-group"><input type="text" id="modalInput" placeholder="记录内容..." autofocus></div>
+            <div style="display:flex; justify-content:flex-end;"><button id="modalConfirm">确认</button></div>
+        `;
+        modal.classList.add('active');
+        const closeSpan = content.querySelector('.close-modal');
+        const confirmBtn = content.querySelector('#modalConfirm');
+        const inputEl = content.querySelector('#modalInput');
+        const close = () => modal.classList.remove('active');
+        closeSpan.onclick = close;
+        confirmBtn.onclick = () => {
+            const val = inputEl.value.trim();
+            callback(val || "已记录");
+            close();
+        };
+        modal.onclick = (e) => { if (e.target === modal) close(); };
+        inputEl.focus();
     }
 
-    // 新增任务模块：支持选择是否计时
-    function addTaskToCurrent() {
-        const course = courses.find(c => c.id === currentCourseId);
-        if (!course) { alert("Select a workspace first"); return; }
-        const title = prompt("Module name", "New Module");
-        if (!title) return;
-        const useTimer = confirm("Do you want this module to use a timer?\nOK = Timer mode (enter duration)\nCancel = Instant mode (one-click complete)");
-        let durationSec = 900;
-        let isTimed = true;
-        if (useTimer) {
-            let dur = prompt("Duration (seconds)", "900");
-            if (dur === null) return;
-            durationSec = parseInt(dur);
-            if (isNaN(durationSec) || durationSec <= 0) durationSec = 900;
-            isTimed = true;
-        } else {
-            isTimed = false;
-            durationSec = 0;
-        }
-        course.tasks.push({ id: nextTaskId++, title, durationSec, isTimed, completed: false });
-        renderTasks();
-        updateDashboard();
-        debounceSave();
-    }
-
-    function showEditCourseModal(course) {
-        let newName = prompt("Rename workspace", course.name);
-        if (newName && newName.trim()) {
-            course.name = newName.trim();
-            renderCourses();
-            renderTasks();
-            debounceSave();
-        }
-    }
-
-    // 导入导出重置
     function exportData() {
-        const data = { courses, nextCourseId, nextTaskId, currentCourseId };
-        const json = JSON.stringify(data, null, 2);
-        const blob = new Blob([json], {type: "application/json"});
+        const data = { courses, currentCourseId };
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `oblivion_${new Date().toISOString().slice(0,19)}.json`;
+        a.download = `course_backup_${new Date().toISOString().slice(0,19)}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
     }
@@ -990,56 +871,41 @@
                 const data = JSON.parse(text);
                 if (data.courses && Array.isArray(data.courses)) {
                     courses = data.courses;
-                    nextCourseId = data.nextCourseId || nextCourseId;
-                    nextTaskId = data.nextTaskId || nextTaskId;
-                    currentCourseId = data.currentCourseId || (courses[0]?.id || null);
+                    currentCourseId = data.currentCourseId;
+                    if (!currentCourseId && courses.length) currentCourseId = courses[0].id;
                     debounceSave();
                     renderCourses();
-                    renderTasks();
-                    updateDashboard();
-                    showToast("Import successful");
+                    renderCurrentCourse();
+                    showToast("导入成功");
                 } else throw new Error();
-            } catch(e) { alert("Invalid file"); }
+            } catch(e) { alert("文件无效"); }
         };
         input.click();
     }
-    function resetAllData() {
-        if (confirm("⚠️ This will erase all data and reset to default. Cannot undo.")) {
-            initSampleData();
+    function resetAll() {
+        if (confirm("重置所有数据到初始状态？不可撤销。")) {
+            courses = initCourses();
+            currentCourseId = courses[0].id;
             debounceSave();
             renderCourses();
-            renderTasks();
-            updateDashboard();
+            renderCurrentCourse();
+            showToast("已重置");
         }
     }
 
-    // 辅助函数
     function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
-    function formatTime(sec) { let m = Math.floor(sec/60); let s = sec%60; return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; }
-    function formatDuration(sec) { let m = Math.floor(sec/60); let s = sec%60; return s === 0 ? `${m}min` : `${m}min ${s}s`; }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const modal = document.getElementById('globalModal');
-            if (modal.classList.contains('active')) modal.classList.remove('active');
-        }
-    });
 
     document.getElementById('playBtn').addEventListener('click', () => {
         document.getElementById('launcher').classList.add('hide');
-        const appDiv = document.getElementById('app');
-        appDiv.classList.add('visible');
-        loadFromLocal();
+        document.getElementById('app').classList.add('visible');
+        loadData();
         renderCourses();
-        renderTasks();
-        updateDashboard();
+        renderCurrentCourse();
         debounceSave();
     });
-    document.getElementById('addCourseBtn').addEventListener('click', addCourse);
-    document.getElementById('addTaskBtn').addEventListener('click', addTaskToCurrent);
     document.getElementById('exportDataBtn').addEventListener('click', exportData);
     document.getElementById('importDataBtn').addEventListener('click', importData);
-    document.getElementById('clearAllDataBtn')?.addEventListener('click', resetAllData);
+    document.getElementById('clearAllDataBtn')?.addEventListener('click', resetAll);
     document.getElementById('lotteryBtn').addEventListener('click', lottery);
 </script>
 </body>
